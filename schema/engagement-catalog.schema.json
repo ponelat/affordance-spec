@@ -1,0 +1,141 @@
+{
+  "$ref": "#/definitions/AffordanceCatalog",
+  "definitions": {
+    "AffordanceCatalog": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1,
+          "default": 1
+        },
+        "app": {
+          "type": "string"
+        },
+        "affordances": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parentNode": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trigger": {
+                "type": "string",
+                "enum": [
+                  "click",
+                  "type",
+                  "scroll",
+                  "submit",
+                  "change",
+                  "navigate",
+                  "view"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "outcomes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "api",
+                        "page",
+                        "table",
+                        "bucket",
+                        "service",
+                        "infra"
+                      ]
+                    },
+                    "node": {
+                      "$ref": "#/definitions/AffordanceCatalog/properties/affordances/items/properties/parentNode"
+                    },
+                    "frequency": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "node"
+                  ],
+                  "additionalProperties": false
+                },
+                "default": []
+              },
+              "provenance": {
+                "type": "string",
+                "enum": [
+                  "declared",
+                  "discovered"
+                ]
+              },
+              "support": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "confidence": {
+                "type": "string",
+                "enum": [
+                  "high",
+                  "low"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "parentNode",
+              "trigger",
+              "provenance"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        },
+        "flows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/definitions/AffordanceCatalog/properties/affordances/items/properties/id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/definitions/AffordanceCatalog/properties/affordances/items/properties/id"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "steps"
+            ],
+            "additionalProperties": false
+          },
+          "default": []
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

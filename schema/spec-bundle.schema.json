@@ -1,0 +1,766 @@
+{
+  "$ref": "#/definitions/SpecBundle",
+  "definitions": {
+    "SpecBundle": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1,
+          "default": 1
+        },
+        "kind": {
+          "type": "string",
+          "const": "spec-bundle"
+        },
+        "bundledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "app": {
+          "type": "string"
+        },
+        "map": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1,
+              "default": 1
+            },
+            "generatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "source": {
+              "type": "string",
+              "default": "."
+            },
+            "nodes": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "file": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "page"
+                      },
+                      "route": {
+                        "type": "string"
+                      },
+                      "auth": {
+                        "type": "string",
+                        "enum": [
+                          "public",
+                          "auth",
+                          "admin"
+                        ]
+                      },
+                      "counts": {
+                        "type": "object",
+                        "properties": {
+                          "apis": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "additionalProperties": false,
+                        "default": {}
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "type",
+                      "route",
+                      "auth"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                      },
+                      "label": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/label"
+                      },
+                      "file": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/file"
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "api"
+                      },
+                      "verbs": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "GET",
+                            "POST",
+                            "PUT",
+                            "PATCH",
+                            "DELETE",
+                            "HEAD",
+                            "OPTIONS"
+                          ]
+                        },
+                        "default": []
+                      },
+                      "auth": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/auth"
+                      },
+                      "counts": {
+                        "type": "object",
+                        "properties": {
+                          "tables": {
+                            "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                          },
+                          "buckets": {
+                            "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                          },
+                          "services": {
+                            "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "default": {}
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "type",
+                      "auth"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                      },
+                      "label": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/label"
+                      },
+                      "file": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/file"
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "component"
+                      },
+                      "counts": {
+                        "type": "object",
+                        "properties": {
+                          "apis": {
+                            "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "default": {}
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                      },
+                      "label": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/label"
+                      },
+                      "file": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/file"
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "table"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                      },
+                      "label": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/label"
+                      },
+                      "file": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/file"
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "bucket"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                      },
+                      "label": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/label"
+                      },
+                      "file": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/file"
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "service"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                      },
+                      "label": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/label"
+                      },
+                      "file": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/file"
+                      },
+                      "type": {
+                        "type": "string",
+                        "const": "infra"
+                      },
+                      "consumers": {
+                        "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "label",
+                      "type"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "to": {
+                    "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "page-api",
+                      "comp-api",
+                      "api-table",
+                      "api-bucket",
+                      "api-service",
+                      "page-service",
+                      "comp-service",
+                      "api-infra",
+                      "page-infra",
+                      "comp-infra"
+                    ]
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "summary": {
+              "type": "object",
+              "properties": {
+                "pages": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                },
+                "apis": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                },
+                "components": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                },
+                "buckets": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                },
+                "tables": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                },
+                "services": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                },
+                "infra": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                },
+                "edges": {
+                  "$ref": "#/definitions/SpecBundle/properties/map/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                }
+              },
+              "required": [
+                "pages",
+                "apis",
+                "components",
+                "buckets",
+                "tables",
+                "services",
+                "infra",
+                "edges"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "generatedAt",
+            "nodes",
+            "edges",
+            "summary"
+          ],
+          "additionalProperties": false
+        },
+        "engagement": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1,
+              "default": 1
+            },
+            "capturedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "app": {
+              "type": "string"
+            },
+            "sessions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "recorded",
+                      "authored",
+                      "synthesized"
+                    ]
+                  },
+                  "startedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "user": {
+                    "type": "object",
+                    "properties": {
+                      "distinctId": {
+                        "type": "string"
+                      },
+                      "isQA": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "actions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/id"
+                        },
+                        "t": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "click",
+                            "type",
+                            "scroll",
+                            "submit",
+                            "change",
+                            "navigate",
+                            "view"
+                          ]
+                        },
+                        "fingerprint": {
+                          "type": "object",
+                          "properties": {
+                            "tag": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "id": {
+                              "type": "string"
+                            },
+                            "classes": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "attrs": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "position": {
+                              "type": "object",
+                              "properties": {
+                                "nthChild": {
+                                  "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/t"
+                                },
+                                "nthOfType": {
+                                  "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/t"
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "ancestors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "tag": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/tag"
+                                  },
+                                  "id": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/id"
+                                  },
+                                  "classes": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/classes"
+                                  },
+                                  "attrs": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/attrs"
+                                  },
+                                  "text": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/text"
+                                  },
+                                  "href": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/href"
+                                  },
+                                  "name": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/name"
+                                  },
+                                  "position": {
+                                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/fingerprint/properties/position"
+                                  }
+                                },
+                                "required": [
+                                  "tag"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "maxItems": 3
+                            }
+                          },
+                          "required": [
+                            "tag"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "context": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "pathname": {
+                              "type": "string"
+                            },
+                            "referrer": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "dwellMs": {
+                          "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/t"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "t",
+                        "type",
+                        "fingerprint"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "t": {
+                          "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/t"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "api-call",
+                            "page-load",
+                            "db-insert",
+                            "db-read",
+                            "bucket-write",
+                            "service-call",
+                            "error"
+                          ]
+                        },
+                        "target": {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string"
+                            },
+                            "method": {
+                              "type": "string"
+                            },
+                            "table": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "causedBy": {
+                          "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/id"
+                        },
+                        "durationMs": {
+                          "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/t"
+                        },
+                        "status": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "t",
+                        "type",
+                        "target"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "default": []
+                  }
+                },
+                "required": [
+                  "id",
+                  "source",
+                  "startedAt",
+                  "actions"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "capturedAt",
+            "sessions"
+          ],
+          "additionalProperties": false
+        },
+        "catalog": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "number",
+              "const": 1,
+              "default": 1
+            },
+            "app": {
+              "type": "string"
+            },
+            "affordances": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/id"
+                  },
+                  "parentNode": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "trigger": {
+                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/type"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "outcomes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "api",
+                            "page",
+                            "table",
+                            "bucket",
+                            "service",
+                            "infra"
+                          ]
+                        },
+                        "node": {
+                          "$ref": "#/definitions/SpecBundle/properties/catalog/properties/affordances/items/properties/parentNode"
+                        },
+                        "frequency": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "node"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "default": []
+                  },
+                  "provenance": {
+                    "type": "string",
+                    "enum": [
+                      "declared",
+                      "discovered"
+                    ]
+                  },
+                  "support": {
+                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/actions/items/properties/t"
+                  },
+                  "confidence": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "low"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "parentNode",
+                  "trigger",
+                  "provenance"
+                ],
+                "additionalProperties": false
+              },
+              "default": []
+            },
+            "flows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/id"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/SpecBundle/properties/engagement/properties/sessions/items/properties/id"
+                    }
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "steps"
+                ],
+                "additionalProperties": false
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "bundledAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

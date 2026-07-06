@@ -1,0 +1,356 @@
+{
+  "$ref": "#/definitions/AffordanceMap",
+  "definitions": {
+    "AffordanceMap": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "number",
+          "const": 1,
+          "default": 1
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string",
+          "default": "."
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "file": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "page"
+                  },
+                  "route": {
+                    "type": "string"
+                  },
+                  "auth": {
+                    "type": "string",
+                    "enum": [
+                      "public",
+                      "auth",
+                      "admin"
+                    ]
+                  },
+                  "counts": {
+                    "type": "object",
+                    "properties": {
+                      "apis": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "additionalProperties": false,
+                    "default": {}
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "type",
+                  "route",
+                  "auth"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/label"
+                  },
+                  "file": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/file"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "api"
+                  },
+                  "verbs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "GET",
+                        "POST",
+                        "PUT",
+                        "PATCH",
+                        "DELETE",
+                        "HEAD",
+                        "OPTIONS"
+                      ]
+                    },
+                    "default": []
+                  },
+                  "auth": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/auth"
+                  },
+                  "counts": {
+                    "type": "object",
+                    "properties": {
+                      "tables": {
+                        "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                      },
+                      "buckets": {
+                        "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                      },
+                      "services": {
+                        "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "default": {}
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "type",
+                  "auth"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/label"
+                  },
+                  "file": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/file"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "component"
+                  },
+                  "counts": {
+                    "type": "object",
+                    "properties": {
+                      "apis": {
+                        "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "default": {}
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/label"
+                  },
+                  "file": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/file"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "table"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/label"
+                  },
+                  "file": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/file"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "bucket"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/label"
+                  },
+                  "file": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/file"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "service"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+                  },
+                  "label": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/label"
+                  },
+                  "file": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/file"
+                  },
+                  "type": {
+                    "type": "string",
+                    "const": "infra"
+                  },
+                  "consumers": {
+                    "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+                  }
+                },
+                "required": [
+                  "id",
+                  "label",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+              },
+              "to": {
+                "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/id"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "page-api",
+                  "comp-api",
+                  "api-table",
+                  "api-bucket",
+                  "api-service",
+                  "page-service",
+                  "comp-service",
+                  "api-infra",
+                  "page-infra",
+                  "comp-infra"
+                ]
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "pages": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            },
+            "apis": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            },
+            "components": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            },
+            "buckets": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            },
+            "tables": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            },
+            "services": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            },
+            "infra": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            },
+            "edges": {
+              "$ref": "#/definitions/AffordanceMap/properties/nodes/items/anyOf/0/properties/counts/properties/apis"
+            }
+          },
+          "required": [
+            "pages",
+            "apis",
+            "components",
+            "buckets",
+            "tables",
+            "services",
+            "infra",
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "generatedAt",
+        "nodes",
+        "edges",
+        "summary"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

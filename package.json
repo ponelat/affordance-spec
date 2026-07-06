@@ -1,0 +1,54 @@
+{
+  "name": "affordance-spec",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A schema-validated spec for affordance maps — nodes, edges, and an engagement overlay — plus an exported validator and a reference force-directed viewer.",
+  "license": "MIT",
+  "main": "./dist-lib/index.js",
+  "types": "./dist-lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/index.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./schema": {
+      "types": "./dist-lib/schema.d.ts",
+      "import": "./dist-lib/schema.js"
+    },
+    "./engagement": {
+      "types": "./dist-lib/engagement-schema.d.ts",
+      "import": "./dist-lib/engagement-schema.js"
+    },
+    "./json-schema": "./schema/affordance-map.schema.json",
+    "./json-schema/all": "./schema/affordance-spec.schema.json"
+  },
+  "files": [
+    "dist-lib",
+    "src",
+    "schema",
+    "AFFORDANCE-MAP-SPEC.md",
+    "ENGAGEMENT-SPEC.md",
+    "BUNDLE-SPEC.md"
+  ],
+  "scripts": {
+    "schema": "tsx scripts/emit-schema.ts",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build:lib",
+    "prepublishOnly": "npm run build:lib && npm run schema"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vite-plugin-singlefile": "^2.0.3",
+    "zod-to-json-schema": "^3.23.5"
+  }
+}

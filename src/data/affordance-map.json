@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "source": "example-app",
+  "nodes": [
+    { "id": "page:/", "type": "page", "label": "/", "route": "/", "auth": "public", "file": "src/app/page.tsx", "counts": { "apis": 1 } },
+    { "id": "page:/about", "type": "page", "label": "/about", "route": "/about", "auth": "public", "file": "src/app/about/page.tsx", "counts": { "apis": 0 } },
+    { "id": "page:/dashboard", "type": "page", "label": "/dashboard", "route": "/dashboard", "auth": "auth", "file": "src/app/dashboard/page.tsx", "counts": { "apis": 2 } },
+    { "id": "page:/items/[id]", "type": "page", "label": "/items/[id]", "route": "/items/[id]", "auth": "auth", "file": "src/app/items/[id]/page.tsx", "counts": { "apis": 1 } },
+    { "id": "page:/admin", "type": "page", "label": "/admin", "route": "/admin", "auth": "admin", "file": "src/app/admin/page.tsx", "counts": { "apis": 1 } },
+
+    { "id": "/api/items", "type": "api", "label": "items", "verbs": ["GET", "POST"], "auth": "auth", "file": "src/app/api/items/route.ts", "counts": { "tables": 1, "buckets": 0, "services": 0 } },
+    { "id": "/api/items/[id]", "type": "api", "label": "items/[id]", "verbs": ["GET", "PATCH", "DELETE"], "auth": "auth", "file": "src/app/api/items/[id]/route.ts", "counts": { "tables": 1, "buckets": 0, "services": 0 } },
+    { "id": "/api/profile", "type": "api", "label": "profile", "verbs": ["GET"], "auth": "auth", "file": "src/app/api/profile/route.ts", "counts": { "tables": 1, "buckets": 0, "services": 0 } },
+    { "id": "/api/upload", "type": "api", "label": "upload", "verbs": ["POST"], "auth": "auth", "file": "src/app/api/upload/route.ts", "counts": { "tables": 0, "buckets": 1, "services": 0 } },
+    { "id": "/api/checkout", "type": "api", "label": "checkout", "verbs": ["POST"], "auth": "auth", "file": "src/app/api/checkout/route.ts", "counts": { "tables": 1, "buckets": 0, "services": 1 } },
+    { "id": "/api/admin/stats", "type": "api", "label": "admin/stats", "verbs": ["GET"], "auth": "admin", "file": "src/app/api/admin/stats/route.ts", "counts": { "tables": 2, "buckets": 0, "services": 0 } },
+    { "id": "/api/notify", "type": "api", "label": "notify", "verbs": ["POST"], "auth": "auth", "file": "src/app/api/notify/route.ts", "counts": { "tables": 0, "buckets": 0, "services": 1 } },
+
+    { "id": "comp:ItemCard", "type": "component", "label": "ItemCard", "file": "src/components/ItemCard.tsx", "counts": { "apis": 1 } },
+    { "id": "comp:UploadButton", "type": "component", "label": "UploadButton", "file": "src/components/UploadButton.tsx", "counts": { "apis": 1 } },
+    { "id": "comp:CheckoutForm", "type": "component", "label": "CheckoutForm", "file": "src/components/CheckoutForm.tsx", "counts": { "apis": 1 } },
+    { "id": "comp:Navbar", "type": "component", "label": "Navbar", "file": "src/components/Navbar.tsx", "counts": { "apis": 0 } },
+
+    { "id": "table:users", "type": "table", "label": "users" },
+    { "id": "table:items", "type": "table", "label": "items" },
+    { "id": "table:orders", "type": "table", "label": "orders" },
+
+    { "id": "bucket:uploads", "type": "bucket", "label": "uploads" },
+
+    { "id": "svc:Payments", "type": "service", "label": "Payments" },
+    { "id": "svc:Email", "type": "service", "label": "Email" },
+
+    { "id": "infra:Database", "type": "infra", "label": "Database", "consumers": 7 },
+    { "id": "infra:Analytics", "type": "infra", "label": "Analytics", "consumers": 3 }
+  ],
+  "edges": [
+    { "from": "page:/", "to": "/api/items", "kind": "page-api" },
+    { "from": "page:/", "to": "infra:Analytics", "kind": "page-infra" },
+    { "from": "page:/dashboard", "to": "/api/items", "kind": "page-api" },
+    { "from": "page:/dashboard", "to": "/api/profile", "kind": "page-api" },
+    { "from": "page:/dashboard", "to": "infra:Analytics", "kind": "page-infra" },
+    { "from": "page:/items/[id]", "to": "/api/items/[id]", "kind": "page-api" },
+    { "from": "page:/items/[id]", "to": "infra:Analytics", "kind": "page-infra" },
+    { "from": "page:/admin", "to": "/api/admin/stats", "kind": "page-api" },
+
+    { "from": "comp:ItemCard", "to": "/api/items", "kind": "comp-api" },
+    { "from": "comp:UploadButton", "to": "/api/upload", "kind": "comp-api" },
+    { "from": "comp:CheckoutForm", "to": "/api/checkout", "kind": "comp-api" },
+    { "from": "comp:CheckoutForm", "to": "svc:Payments", "kind": "comp-service" },
+
+    { "from": "/api/items", "to": "table:items", "kind": "api-table" },
+    { "from": "/api/items", "to": "infra:Database", "kind": "api-infra" },
+    { "from": "/api/items/[id]", "to": "table:items", "kind": "api-table" },
+    { "from": "/api/items/[id]", "to": "infra:Database", "kind": "api-infra" },
+    { "from": "/api/profile", "to": "table:users", "kind": "api-table" },
+    { "from": "/api/profile", "to": "infra:Database", "kind": "api-infra" },
+    { "from": "/api/upload", "to": "bucket:uploads", "kind": "api-bucket" },
+    { "from": "/api/upload", "to": "infra:Database", "kind": "api-infra" },
+    { "from": "/api/checkout", "to": "table:orders", "kind": "api-table" },
+    { "from": "/api/checkout", "to": "svc:Payments", "kind": "api-service" },
+    { "from": "/api/checkout", "to": "infra:Database", "kind": "api-infra" },
+    { "from": "/api/admin/stats", "to": "table:users", "kind": "api-table" },
+    { "from": "/api/admin/stats", "to": "table:orders", "kind": "api-table" },
+    { "from": "/api/admin/stats", "to": "infra:Database", "kind": "api-infra" },
+    { "from": "/api/notify", "to": "svc:Email", "kind": "api-service" },
+    { "from": "/api/notify", "to": "infra:Database", "kind": "api-infra" }
+  ],
+  "summary": {
+    "pages": 5,
+    "apis": 7,
+    "components": 4,
+    "buckets": 1,
+    "tables": 3,
+    "services": 2,
+    "infra": 2,
+    "edges": 28
+  }
+}

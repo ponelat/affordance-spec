@@ -1,0 +1,21 @@
+{
+  "name": "affordance-spec-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Unified doc site for the affordance spec: one interactive reference covering both contracts — the L1 affordance map and the L2 engagement map — and the narrow overlap between them, with JSON Schema + LLM-markdown downloads and live validators powered by the real Zod sources of truth.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vite-plugin-singlefile": "^2.0.3"
+  }
+}

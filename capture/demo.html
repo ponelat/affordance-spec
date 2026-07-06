@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>capture demo</title>
+        <style>
+            body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 60rem; }
+            main { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+            fieldset { display: grid; gap: 0.5rem; padding: 1rem; }
+            #log { background: #111; color: #9f9; padding: 1rem; font-size: 0.75rem; overflow: auto; max-height: 70vh; white-space: pre-wrap; word-break: break-all; }
+            .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; cursor: pointer; }
+        </style>
+    </head>
+    <body>
+        <h1>capture demo</h1>
+        <main>
+            <div>
+                <fieldset>
+                    <legend>Things to interact with</legend>
+                    <button id="cta">Click me <span>(nested span)</span></button>
+                    <a href="https://example.com/away">External link (click captured, not followed)</a>
+                    <div class="card" role="button">A pointer-cursor div</div>
+                    <label>Text input <input type="text" name="username" /></label>
+                    <label>Password (never captured) <input type="password" name="password" /></label>
+                    <label>Select
+                        <select name="flavour">
+                            <option>vanilla</option>
+                            <option>chocolate</option>
+                        </select>
+                    </label>
+                    <button class="ph-no-capture">Opted out (.ph-no-capture)</button>
+                    <button data-ph-capture-attribute-flow-step="checkout">With augment attribute</button>
+                </fieldset>
+                <form id="demo-form">
+                    <fieldset>
+                        <legend>Form (submit captured)</legend>
+                        <input type="text" name="q" placeholder="query" />
+                        <button type="submit">Submit</button>
+                    </fieldset>
+                </form>
+                <p>Triple-click the button above quickly to trigger a <code>$rageclick</code>.</p>
+            </div>
+            <pre id="log">events appear here…</pre>
+        </main>
+        <script type="module">
+            import { startCapture } from './src/index'
+
+            const log = document.getElementById('log')
+            log.textContent = ''
+
+            document.getElementById('demo-form').addEventListener('submit', (e) => e.preventDefault())
+            document.querySelector('a[href^="https://example.com"]').addEventListener('click', (e) => e.preventDefault())
+
+            startCapture({
+                autocapture: { capture_copied_text: true },
+                onEvent: (name, properties, event) => {
+                    console.log(name, properties, event)
+                    log.textContent =
+                        `${name}  ${properties['$elements_chain'].split(';')[0]}\n` + log.textContent
+                },
+            })
+        </script>
+    </body>
+</html>

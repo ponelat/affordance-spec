@@ -1,0 +1,362 @@
+:root {
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #2b2d36;
+  --muted: #8a8f9c;
+  --line: #ece9e2;
+  --page: #5b8def;
+  --page-bg: #e9f0fe;
+  --shadow: 0 1px 2px rgba(40, 40, 60, 0.04), 0 8px 28px rgba(40, 40, 60, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  font-family: ui-sans-serif, -apple-system, 'Segoe UI', Inter, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+#app {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+.mono {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/* sidebar */
+aside {
+  width: 300px;
+  min-width: 300px;
+  height: 100%;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  z-index: 3;
+}
+.brand {
+  padding: 20px 22px 14px;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  font-weight: 650;
+}
+.brand p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.search {
+  margin: 6px 18px 10px;
+}
+.search input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+  background: #fbfbfd;
+  outline: none;
+}
+.search input:focus {
+  border-color: var(--page);
+  background: #fff;
+}
+.filters {
+  padding: 2px 14px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+  background: #fff;
+  transition: 0.15s;
+}
+.chip .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.chip.off {
+  opacity: 0.38;
+  filter: grayscale(0.6);
+}
+.chip.iso-chip {
+  border-style: dashed;
+}
+.chip.iso-chip.on {
+  background: #fff4e6;
+  border-color: var(--bucket, #df9b3c);
+  color: #9a6a1c;
+}
+.iso-glyph {
+  color: var(--muted);
+  font-size: 11px;
+}
+.item .iso-glyph {
+  margin-left: auto;
+}
+.chip b {
+  font-weight: 600;
+}
+.list {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 8px 16px;
+}
+.grp-h {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  padding: 12px 12px 5px;
+  font-weight: 650;
+  position: sticky;
+  top: 0;
+  background: linear-gradient(var(--panel), var(--panel) 70%, transparent);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.item:hover {
+  background: #f4f4f8;
+}
+.item.active {
+  background: var(--page-bg);
+}
+.item .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.item .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.item .vb {
+  margin-left: auto;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.foot {
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* canvas */
+main {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+svg.grabbing {
+  cursor: grabbing;
+}
+.edge {
+  fill: none;
+  stroke-linecap: round;
+}
+.clabel {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  fill: #000;
+  opacity: 0.045;
+  pointer-events: none;
+}
+.nlabel {
+  font-size: 10px;
+  fill: #3a3d47;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgba(251, 250, 247, 0.9);
+  stroke-width: 3px;
+}
+circle.node {
+  cursor: pointer;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+circle.node:hover {
+  stroke-width: 2.5;
+}
+circle.node.isolated {
+  fill: #fff;
+  stroke-width: 1.4;
+  stroke-dasharray: 2.5 2.5;
+}
+
+/* detail panel */
+.detail {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 312px;
+  max-height: calc(100% - 28px);
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  transform: translateX(360px);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 4;
+}
+.detail.open {
+  transform: none;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  border: none;
+  background: none;
+}
+.d-top {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.d-type {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 650;
+}
+.d-title {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 7px 0 0;
+  word-break: break-word;
+}
+.d-file {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 11px;
+}
+.badge {
+  font-size: 10.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.d-sec {
+  padding: 13px 18px;
+}
+.d-sec h4 {
+  margin: 0 0 8px;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.rel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.rel:hover {
+  background: #f4f4f8;
+}
+.rel .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.rel .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rel-verb {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 10px;
+}
+.empty {
+  color: var(--muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* overlays */
+.hint {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(4px);
+  padding: 7px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  max-width: 340px;
+}
+.zoombar {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  gap: 6px;
+}
+.zoombar button {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}

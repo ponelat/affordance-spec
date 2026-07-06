@@ -1,0 +1,13 @@
+{
+  "name": "@affordance-spec/capture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone DOM interaction capture (clicks, changes, submits, rageclicks) based on posthog-js autocapture — no PostHog client, events go to a local callback.",
+  "license": "(Apache-2.0 AND MIT)",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

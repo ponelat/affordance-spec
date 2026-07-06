@@ -1,0 +1,19 @@
+{
+  // Library build: emits JS + declarations for the spec + validator only
+  // (schema, engagement-schema, and the index barrel — no DOM/viewer code).
+  // The reference viewer is built separately by `vite build`.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "strict": true,
+    "declaration": true,
+    "outDir": "dist-lib",
+    "rootDir": "src",
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["src/index.ts"]
+}

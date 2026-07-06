@@ -1,0 +1,21 @@
+{
+  "name": "engagement-map-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sidecar doc site for the engagement-map (L2) schema: an interactive reference for the recording + affordance-catalog contract, with JSON Schema + LLM-markdown downloads and a live validator powered by the real Zod source of truth.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vite-plugin-singlefile": "^2.0.3"
+  }
+}
