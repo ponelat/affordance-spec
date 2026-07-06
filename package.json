@@ -4,6 +4,13 @@
   "type": "module",
   "description": "A schema-validated spec for affordance maps — nodes, edges, and an engagement overlay — plus an exported validator and a reference force-directed viewer.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ponelat/affordance-spec.git"
+  },
+  "homepage": "https://github.com/ponelat/affordance-spec#readme",
+  "bugs": "https://github.com/ponelat/affordance-spec/issues",
+  "keywords": ["affordance", "engagement", "user-flows", "autocapture", "zod", "json-schema", "site-map"],
   "main": "./dist-lib/index.js",
   "types": "./dist-lib/index.d.ts",
   "exports": {
@@ -18,6 +25,10 @@
     "./engagement": {
       "types": "./dist-lib/engagement-schema.d.ts",
       "import": "./dist-lib/engagement-schema.js"
+    },
+    "./bundle": {
+      "types": "./dist-lib/bundle-schema.d.ts",
+      "import": "./dist-lib/bundle-schema.js"
     },
     "./json-schema": "./schema/affordance-map.schema.json",
     "./json-schema/all": "./schema/affordance-spec.schema.json"
